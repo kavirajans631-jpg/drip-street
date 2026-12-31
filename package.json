@@ -1,0 +1,22 @@
+{
+  "name": "drip-street",
+  "version": "2.0.0",
+  "description": "DRIP STREET — Full-stack streetwear & lifestyle e-commerce storefront with Node.js REST API backend and GitHub Pages static fallback.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ecommerce",
+    "streetwear",
+    "storefront",
+    "nodejs",
+    "rest-api",
+    "github-pages"
+  ],
+  "license": "MIT"
+}

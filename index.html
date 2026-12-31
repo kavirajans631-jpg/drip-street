@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRIP STREET — Streetwear, Sneakers, Tech &amp; Lifestyle</title>
+  <meta name="description" content="Shop curated streetwear collections, sneakers, ANC audio, smartwatches, perfumes, and urban decor at DRIP STREET. Free shipping above ₹999." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Promo Ticker -->
+  <div class="promo-bar" id="promoBar">
+    <div class="promo-inner">
+      <span id="promoText">FREE SHIPPING ABOVE ₹999 &nbsp;•&nbsp; USE CODE <strong>DRIP10</strong> FOR EXTRA 10% OFF &nbsp;•&nbsp; 7-DAY EASY RETURNS</span>
+      <button class="promo-close" id="promoClose" aria-label="Dismiss promo banner">&times;</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brandLogo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 18L5 7l4.5 4L12 5l2.5 6L19 7l2 11H3zm2 2h14v2H5v-2z"/>
+          </svg>
+        </span>
+        <span class="brand-name">DRIP <span>STREET</span></span>
+      </a>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search hoodies, sneakers, headphones, watches..." autocomplete="off" aria-label="Search products" />
+        <button class="search-clear" id="searchClear" aria-label="Clear search" hidden>&times;</button>
+      </div>
+
+      <div class="header-actions">
+        <span class="mode-badge" id="backendStatus" title="Backend connection status">API</span>
+        <button class="action-btn" id="accountBtn" aria-label="Account and orders">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span id="accountLabel">Sign In</span>
+        </button>
+        <button class="action-btn" id="wishlistBtn" aria-label="Open wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span>Wishlist</span>
+          <span class="badge" id="wishCount">0</span>
+        </button>
+        <button class="action-btn action-btn-cart" id="cartBtn" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span>Cart</span>
+          <span class="badge badge-accent" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="sub-nav" aria-label="Primary categories">
+      <div class="sub-nav-inner">
+        <button class="nav-link active" data-nav-cat="All">All Products</button>
+        <button class="nav-link" data-nav-cat="Fashion">Fashion</button>
+        <button class="nav-link" data-nav-cat="Footwear">Footwear</button>
+        <button class="nav-link" data-nav-cat="Electronics">Electronics</button>
+        <button class="nav-link" data-nav-cat="Watches">Watches</button>
+        <button class="nav-link" data-nav-cat="Beauty">Beauty</button>
+        <button class="nav-link" data-nav-cat="Home">Home Decor</button>
+        <button class="nav-link" data-nav-cat="Bags">Bags &amp; Carry</button>
+        <button class="nav-link" data-nav-cat="Accessories">Accessories</button>
+        <a href="#collections" class="nav-link">Collections</a>
+        <a href="#deals" class="nav-link nav-link-hot">Flash Deals</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Campaign Banner -->
+    <section class="hero-section">
+      <div class="hero-card">
+        <img src="assets/hero-banner.jpg" alt="Drip Street new season streetwear collection" class="hero-bg" />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow">DROP 04 &nbsp;/&nbsp; WINTER–SPRING 2026</p>
+          <h1 class="hero-title">LEVEL UP<br /><span>YOUR STYLE</span></h1>
+          <p class="hero-subtitle">Heavyweight streetwear, limited-run sneakers, flagship audio, and urban lifestyle essentials curated at everyday prices.</p>
+          <div class="hero-cta-group">
+            <a href="#products" class="btn btn-primary">
+              Shop Collection
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#collections" class="btn btn-ghost">Explore Drops</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>24+</strong><span>Curated Pieces</span></div>
+            <div><strong>8</strong><span>Categories</span></div>
+            <div><strong>4.8★</strong><span>Avg. Rating</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Benefits Strip -->
+    <section class="benefits-section" aria-label="Store benefits">
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          </div>
+          <div>
+            <h3>Free Delivery</h3>
+            <p>On orders above ₹999</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>Secure Checkout</h3>
+            <p>UPI, Card &amp; COD supported</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </div>
+          <div>
+            <h3>7-Day Returns</h3>
+            <p>No-questions exchanges</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>
+          </div>
+          <div>
+            <h3>Top Rated Quality</h3>
+            <p>10,000+ happy orders</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Collections / Drops -->
+    <section class="section" id="collections">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">CURATED LOOKBOOKS</p>
+          <h2 class="section-title">Featured Collections</h2>
+        </div>
+        <button class="link-btn" id="resetCollectionBtn">Show All Drops &rarr;</button>
+      </div>
+      <div class="collections-grid" id="collectionsGrid"></div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="section" id="categories">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">BROWSE DEPARTMENTS</p>
+          <h2 class="section-title">Shop by Category</h2>
+        </div>
+        <span class="muted-meta" id="categoryMeta">8 Departments</span>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </section>
+
+    <!-- Flash Deals Section -->
+    <section class="section" id="deals">
+      <div class="deals-banner">
+        <div class="deals-head">
+          <div>
+            <p class="section-kicker">LIMITED-TIME OFFERS</p>
+            <h2 class="section-title">Flash Deals &amp; Hot Drops</h2>
+          </div>
+          <div class="countdown" aria-label="Flash sale countdown">
+            <span class="countdown-label">Ends in</span>
+            <div class="timer-boxes">
+              <div class="timer-box"><span id="cdHours">08</span><small>HRS</small></div>
+              <span class="timer-sep">:</span>
+              <div class="timer-box"><span id="cdMins">42</span><small>MIN</small></div>
+              <span class="timer-sep">:</span>
+              <div class="timer-box"><span id="cdSecs">19</span><small>SEC</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="deals-grid" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Main Product Catalog -->
+    <section class="section" id="products">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">FULL CATALOG</p>
+          <h2 class="section-title" id="catalogHeading">Trending Products</h2>
+        </div>
+        <div class="catalog-head-actions">
+          <span class="muted-meta" id="resultCount">0 items</span>
+          <button class="btn btn-outline btn-sm" id="openSellBtn">+ Add Product</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="filterPills"></div>
+        <div class="toolbar-controls">
+          <label class="select-wrap">
+            <span>Max Price:</span>
+            <select id="priceFilter" aria-label="Filter by maximum price">
+              <option value="0">Any</option>
+              <option value="1000">Under ₹1,000</option>
+              <option value="2000">Under ₹2,000</option>
+              <option value="3000">Under ₹3,000</option>
+            </select>
+          </label>
+          <label class="select-wrap">
+            <span>Sort:</span>
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+          </label>
+          <button class="btn btn-ghost btn-sm" id="clearFiltersBtn" hidden>Clear Filters</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="section">
+      <div class="newsletter-card">
+        <div class="newsletter-copy">
+          <p class="section-kicker">JOIN THE CLUB</p>
+          <h2>Get Early Access to Every Drop</h2>
+          <p>Sign up for restock alerts, secret flash codes, and <strong>10% OFF</strong> your first order with code <code>DRIP10</code>.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="you@example.com" required aria-label="Email address" />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 18L5 7l4.5 4L12 5l2.5 6L19 7l2 11H3zm2 2h14v2H5v-2z"/>
+            </svg>
+          </span>
+          <span class="brand-name">DRIP <span>STREET</span></span>
+        </div>
+        <p>Find your style. Own your look. Streetwear, sneakers, audio tech, and lifestyle gear designed for everyday elevation.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><button class="footer-link" data-footer-cat="Fashion">Fashion</button></li>
+          <li><button class="footer-link" data-footer-cat="Footwear">Footwear</button></li>
+          <li><button class="footer-link" data-footer-cat="Electronics">Electronics</button></li>
+          <li><button class="footer-link" data-footer-cat="Watches">Watches</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Collections</h4>
+        <ul>
+          <li><button class="footer-link" data-footer-col="cyber-night">Midnight Cyber Drop</button></li>
+          <li><button class="footer-link" data-footer-col="sneaker-vault">Sneaker Vault '26</button></li>
+          <li><button class="footer-link" data-footer-col="audio-lab">Audio &amp; Tech Lab</button></li>
+          <li><button class="footer-link" data-footer-col="urban-living">Urban Living &amp; Scent</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support &amp; Codes</h4>
+        <ul>
+          <li>support@dripstreet.example</li>
+          <li>Promo: <code>DRIP10</code> · <code>WELCOME15</code></li>
+          <li>Promo: <code>FLAT300</code> · <code>FREESHIP</code></li>
+          <li>Mon–Sat, 10 AM – 7 PM IST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 DRIP STREET. Built with HTML, CSS, JS &amp; Node.js REST API.</p>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart" hidden>
+    <div class="drawer-head">
+      <h2>Your Cart <span class="muted-meta" id="cartDrawerCount">(0)</span></h2>
+      <button class="icon-close" data-close-all aria-label="Close cart">&times;</button>
+    </div>
+    <div class="free-ship-box" id="freeShipBox">
+      <p id="freeShipText">Add ₹999 more for FREE shipping!</p>
+      <div class="progress-track"><div class="progress-fill" id="freeShipBar" style="width:0%"></div></div>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <form class="promo-row" id="promoForm">
+        <input type="text" id="promoInput" placeholder="Promo code (e.g. DRIP10)" aria-label="Promo code" />
+        <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+      </form>
+      <p class="promo-applied" id="promoMessage" hidden></p>
+      <div class="summary-rows">
+        <div><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div id="cartDiscountRow" hidden><span>Discount</span><span class="text-success" id="cartDiscount">-₹0</span></div>
+        <div><span>Shipping</span><span id="cartShipping">₹0</span></div>
+        <div class="summary-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wishlistDrawer" aria-label="Wishlist" hidden>
+    <div class="drawer-head">
+      <h2>Your Wishlist <span class="muted-meta" id="wishDrawerCount">(0)</span></h2>
+      <button class="icon-close" data-close-all aria-label="Close wishlist">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistItems"></div>
+  </aside>
+
+  <!-- Quick View / Product Detail Modal -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <button class="icon-close modal-close" data-close-all aria-label="Close modal">&times;</button>
+    <div id="productModalBody"></div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal modal-md" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
+    <button class="icon-close modal-close" data-close-all aria-label="Close checkout">&times;</button>
+    <h2 id="coTitle" class="modal-title">Checkout</h2>
+    <div id="checkoutBody">
+      <form id="checkoutForm" class="form-stack">
+        <div class="form-row-2">
+          <label class="field">
+            <span>Full Name *</span>
+            <input type="text" id="coName" required placeholder="Arjun Kumar" />
+          </label>
+          <label class="field">
+            <span>Phone Number *</span>
+            <input type="tel" id="coPhone" required placeholder="+91 98765 43210" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" id="coEmail" placeholder="you@example.com" />
+        </label>
+        <label class="field">
+          <span>Shipping Address *</span>
+          <textarea id="coAddress" rows="2" required placeholder="House/Flat no., Street, Area, Landmark"></textarea>
+        </label>
+        <div class="form-row-2">
+          <label class="field">
+            <span>City *</span>
+            <input type="text" id="coCity" required placeholder="Chennai" />
+          </label>
+          <label class="field">
+            <span>PIN Code *</span>
+            <input type="text" id="coPincode" required placeholder="600001" />
+          </label>
+        </div>
+        <div class="field">
+          <span>Payment Method</span>
+          <div class="radio-group">
+            <label class="radio-pill"><input type="radio" name="payment" value="UPI" checked /> UPI / GPay / PhonePe</label>
+            <label class="radio-pill"><input type="radio" name="payment" value="Card" /> Debit / Credit Card</label>
+            <label class="radio-pill"><input type="radio" name="payment" value="COD" /> Cash on Delivery</label>
+          </div>
+        </div>
+        <div class="checkout-summary-strip">
+          <span>Order Payable</span>
+          <strong id="coPayable">₹0</strong>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+      </form>
+      <div id="checkoutConfirm" hidden style="text-align:center;padding:20px 10px">
+        <div style="font-size:2.4rem;margin-bottom:8px">🎉</div>
+        <h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:8px">Order Confirmed!</h3>
+        <p class="muted-meta" id="checkoutConfirmText" style="margin-bottom:16px"></p>
+        <button type="button" class="btn btn-primary" data-close-all>Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account / Auth / Orders Modal -->
+  <div class="modal modal-md" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accTitle" hidden>
+    <button class="icon-close modal-close" data-close-all aria-label="Close account modal">&times;</button>
+    <h2 id="accTitle" class="modal-title">Account &amp; Orders</h2>
+    <div id="accountModalBody"></div>
+  </div>
+
+  <!-- Add Product Modal (Full-stack Seller Demo) -->
+  <div class="modal modal-md" id="sellModal" role="dialog" aria-modal="true" aria-labelledby="sellTitle" hidden>
+    <button class="icon-close modal-close" data-close-all aria-label="Close add product modal">&times;</button>
+    <h2 id="sellTitle" class="modal-title">Add New Product</h2>
+    <p class="muted-meta" style="margin-bottom:16px">Saves directly to the backend REST API (<code>POST /api/products</code>) or local browser storage on GitHub Pages.</p>
+    <form id="sellForm" class="form-stack">
+      <label class="field">
+        <span>Product Title *</span>
+        <input type="text" id="sellName" required placeholder="Neon Cyber Puffer Jacket" />
+      </label>
+      <div class="form-row-2">
+        <label class="field">
+          <span>Category</span>
+          <select id="sellCat">
+            <option>Fashion</option><option>Footwear</option><option>Electronics</option><option>Watches</option>
+            <option>Beauty</option><option>Home</option><option>Bags</option><option>Accessories</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Collection</span>
+          <select id="sellCol">
+            <option value="cyber-night">Midnight Cyber Drop</option>
+            <option value="sneaker-vault">Sneaker Vault '26</option>
+            <option value="audio-lab">Audio &amp; Tech Lab</option>
+            <option value="urban-living">Urban Living &amp; Scent</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row-2">
+        <label class="field">
+          <span>Sale Price (₹) *</span>
+          <input type="number" id="sellPrice" min="1" required placeholder="1999" />
+        </label>
+        <label class="field">
+          <span>MRP / Original Price (₹)</span>
+          <input type="number" id="sellOld" min="1" placeholder="2999" />
+        </label>
+      </div>
+      <label class="field">
+        <span>Image URL (optional)</span>
+        <input type="url" id="sellImg" placeholder="https://images.unsplash.com/..." />
+      </label>
+      <label class="field">
+        <span>Short Description</span>
+        <textarea id="sellDesc" rows="2" placeholder="Describe fabric, specs, or fit..."></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Publish Product</button>
+    </form>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
